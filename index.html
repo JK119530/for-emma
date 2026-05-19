@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Emma ♥</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:   #e8647a;
+      --blush:  #fce4ec;
+      --cream:  #fffaf5;
+      --gold:   #c9a96e;
+      --dark:   #3a1e2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(160deg, #fce4ec 0%, #fff0f3 50%, #fce4ec 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(201,169,110,.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(232,100,122,.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.05;
+      position: relative;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: var(--gold);
+      margin-top: .75rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .hero-scroll {
+      margin-top: 3rem;
+      animation: fadeUp .9s .4s ease both;
+      font-size: .85rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: .7;
+    }
+
+    .hero-scroll span {
+      display: block;
+      margin-top: .4rem;
+      font-size: 1.4rem;
+      animation: bounce 1.6s infinite;
+    }
+
+    /* ── Floating hearts canvas ── */
+    #hearts-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* ── Sections ── */
+    section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #5a3a4a;
+      font-weight: 300;
+    }
+
+    .section-body p + p { margin-top: 1.2rem; }
+
+    /* ── Divider ── */
+    .divider {
+      text-align: center;
+      padding: 1rem 0;
+      color: var(--rose);
+      font-size: 1.5rem;
+      opacity: .4;
+    }
+
+    /* ── Reasons list ── */
+    .reasons {
+      list-style: none;
+      margin-top: 2rem;
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .reasons li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: white;
+      border-left: 3px solid var(--rose);
+      border-radius: 0 .75rem .75rem 0;
+      box-shadow: 0 2px 12px rgba(232,100,122,.08);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #5a3a4a;
+      font-weight: 300;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .reasons li:hover {
+      transform: translateX(6px);
+      box-shadow: 0 4px 20px rgba(232,100,122,.14);
+    }
+
+    .reasons li .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--rose);
+      opacity: .5;
+      min-width: 2rem;
+      line-height: 1.3;
+    }
+
+    /* ── Quote block ── */
+    .quote {
+      margin: 3rem 0;
+      padding: 2.5rem 2rem 2.5rem 3rem;
+      border-left: 4px solid var(--gold);
+      background: linear-gradient(135deg, #fff9f0, #fffaf5);
+      border-radius: 0 1rem 1rem 0;
+      position: relative;
+    }
+
+    .quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -.3rem;
+      left: .8rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: .25;
+      line-height: 1;
+    }
+
+    .quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: #5a3a4a;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── Final message ── */
+    .finale {
+      background: linear-gradient(160deg, var(--rose) 0%, #c0385a 100%);
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .finale .big-heart {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1.5rem;
+      animation: pulse 1.4s infinite;
+    }
+
+    .finale h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .finale p {
+      font-size: 1.15rem;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.8;
+      opacity: .9;
+      font-weight: 300;
+    }
+
+    .finale .sig {
+      margin-top: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      opacity: .85;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    /* ── Scroll-reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <canvas id="hearts-canvas"></canvas>
+    <p class="hero-title">Emma</p>
+    <p class="hero-subtitle">A love letter — just for you</p>
+    <p class="hero-scroll">scroll down <span>↓</span></p>
+  </div>
+
+  <!-- Section 1: You are amazing -->
+  <section class="reveal">
+    <p class="section-label">Where do I begin</p>
+    <h2 class="section-title">You are, simply, amazing.</h2>
+    <div class="section-body">
+      <p>
+        There aren't enough words in any language to fully describe what you mean to me.
+        Every single day you make the world a brighter, warmer, more wonderful place — just by being in it.
+      </p>
+      <p>
+        From the way you laugh to the way you care about everything and everyone around you,
+        you leave a trail of joy wherever you go. And I get to call you mine. That still feels like magic.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 2: Reasons -->
+  <section class="reveal">
+    <p class="section-label">Just a few reasons</p>
+    <h2 class="section-title">Why I love you</h2>
+    <ul class="reasons">
+      <li><span class="num">01</span> You are <em>incredibly supportive</em>. Having you in my corner makes me feel like I can take on anything the world throws at me.</li>
+      <li><span class="num">02</span> You are <em>absolutely beautiful</em> — inside and out, in every light, in every moment, without even trying.</li>
+      <li><span class="num">03</span> Your <em>resilience</em> astonishes me. You face whatever life brings with a quiet strength that leaves me in awe every time.</li>
+      <li><span class="num">04</span> You are so <em>deeply caring</em>. The warmth you give to everyone around you is one of the most extraordinary things about you.</li>
+      <li><span class="num">05</span> You. All of you. Every single piece — exactly as you are.</li>
+    </ul>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Quote -->
+  <section class="reveal">
+    <blockquote class="quote">
+      <p>
+        "I love you — not only for what you are, but for what I am when I am with you."
+      </p>
+      <cite>— Roy Croft</cite>
+    </blockquote>
+  </section>
+
+  <!-- Section 3: Canada memory -->
+  <section class="reveal">
+    <p class="section-label">A memory I'll always treasure</p>
+    <h2 class="section-title">Canada with you</h2>
+    <div class="section-body">
+      <p>
+        Somewhere between the mountains and the open skies of Canada, I fell even more in love with you.
+        Not because of the places we saw — though they were breathtaking — but because of what it felt like
+        to experience them by your side.
+      </p>
+      <p>
+        And those days we spent doing absolutely nothing? Just us, together, with nowhere to be
+        and no rush to get there? Those are some of the happiest moments of my life.
+        You have this rare gift of making stillness feel like the whole world.
+      </p>
+      <p>
+        I'd go anywhere with you. And I'd happily do nothing with you, forever.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 4: Letter -->
+  <section class="reveal">
+    <p class="section-label">From the heart</p>
+    <h2 class="section-title">My promise to you</h2>
+    <div class="section-body">
+      <p>
+        I promise to keep choosing you, every day. To be your safe place, your biggest fan,
+        and the person who always has your back — no matter what life throws our way.
+      </p>
+      <p>
+        I promise to notice the little things: the way you laugh, the moments when you need a hug
+        without having to ask, and every quiet in-between that most people would overlook.
+      </p>
+      <p>
+        Most of all, I promise to never let a day go by without making sure you know —
+        you are loved, deeply and completely, just as you are.
+      </p>
+    </div>
+  </section>
+
+  <!-- Finale -->
+  <div class="finale">
+    <span class="big-heart">♥</span>
+    <h2>I love you, Emma.</h2>
+    <p>
+      Today, tomorrow, and every day after that.
+      You are the best thing that has ever happened to me.
+    </p>
+    <p class="sig">Forever yours, Jimmy ♥</p>
+  </div>
+
+  <script>
+    // ── Floating hearts ──
+    const canvas = document.getElementById('hearts-canvas');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+
+    function resize() {
+      canvas.width  = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function spawnHeart() {
+      hearts.push({
+        x:     Math.random() * canvas.width,
+        y:     canvas.height + 20,
+        size:  8 + Math.random() * 18,
+        speed: .4 + Math.random() * .7,
+        drift: (Math.random() - .5) * .4,
+        alpha: .12 + Math.random() * .18,
+        wobble: Math.random() * Math.PI * 2,
+      });
+    }
+
+    function drawHeart(x, y, size, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#e8647a';
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x, y - size * .3, x - size * .5, y - size * .7, x - size * .5, y - size);
+      ctx.bezierCurveTo(x - size * .5, y - size * 1.4, x, y - size * 1.3, x, y - size * .95);
+      ctx.bezierCurveTo(x, y - size * 1.3, x + size * .5, y - size * 1.4, x + size * .5, y - size);
+      ctx.bezierCurveTo(x + size * .5, y - size * .7, x, y - size * .3, x, y);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (Math.random() < .04) spawnHeart();
+      hearts = hearts.filter(h => h.y > -40);
+      for (const h of hearts) {
+        h.y -= h.speed;
+        h.wobble += .02;
+        h.x += Math.sin(h.wobble) * h.drift;
+        drawHeart(h.x, h.y, h.size, h.alpha);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: .15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
